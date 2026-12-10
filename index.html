@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VOCAvia - Plataforma de orientación vocacional y comparación de carreras para evitar la deserción académica.">
+  <title>VOCAvia | Encuentra tu camino profesional con seguridad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Enlace de salto para accesibilidad por teclado -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- =================================================
+       4.1. ENCABEZADO
+  ================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#inicio" class="brand-logo" aria-label="VOCAvia Inicio">
+          <span class="brand-badge" aria-hidden="true">V</span>
+          <div class="brand-text">
+            <span class="brand-name">VOCAvia</span>
+            <span class="brand-tagline">Orientación Vocacional Inteligente</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="header-actions">
+        <span id="header-saludo" class="user-greeting" aria-live="polite">Bienvenido/a, Explorador</span>
+        <button type="button" class="btn btn-secundario btn-sm" id="btn-abrir-perfil-rapido" data-nav-target="perfil">
+          Mi Perfil (<span id="contador-intereses-header">3</span>)
+        </button>
+        <button type="button" class="btn btn-principal btn-sm" id="btn-ir-comparador" data-nav-target="comparador">
+          Comparar (<span id="contador-comparador-header">0</span>/5)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================
+       4.2. BARRA DE NAVEGACIÓN (PÍLDORAS)
+  ================================================= -->
+  <nav class="main-nav" aria-label="Navegación principal">
+    <div class="container">
+      <ul class="nav-pills" role="tablist">
+        <li role="presentation">
+          <button type="button" class="nav-pill active" role="tab" aria-selected="true" data-section="inicio">
+            <span class="nav-icon" aria-hidden="true">🧭</span>
+            <span>Inicio</span>
+          </button>
+        </li>
+        <li role="presentation">
+          <button type="button" class="nav-pill" role="tab" aria-selected="false" data-section="chat-ia">
+            <span class="nav-icon" aria-hidden="true">💬</span>
+            <span>Chat Orientador IA</span>
+          </button>
+        </li>
+        <li role="presentation">
+          <button type="button" class="nav-pill" role="tab" aria-selected="false" data-section="carreras">
+            <span class="nav-icon" aria-hidden="true">🎓</span>
+            <span>Explorar Carreras</span>
+          </button>
+        </li>
+        <li role="presentation">
+          <button type="button" class="nav-pill" role="tab" aria-selected="false" data-section="comparador">
+            <span class="nav-icon" aria-hidden="true">⚖️</span>
+            <span>Comparador (Máx. 5)</span>
+          </button>
+        </li>
+        <li role="presentation">
+          <button type="button" class="nav-pill" role="tab" aria-selected="false" data-section="perfil">
+            <span class="nav-icon" aria-hidden="true">✨</span>
+            <span>Personalizar Perfil</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Zona de notificaciones del sistema (Heurística Nielsen #1: Visibilidad del estado) -->
+  <div id="toast-notificacion" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+  <main id="contenido-principal">
+    <!-- =================================================
+         4.3. SECCIÓN PRINCIPAL HERO
+    ================================================= -->
+    <section id="seccion-inicio" class="page-section active-section" aria-labelledby="hero-titulo">
+      <div class="hero-wrapper">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-pill">Cero deserción académica · Elección informada</span>
+            <h1 id="hero-titulo" class="hero-title">Elige la carrera que encaja contigo antes de dar el gran paso</h1>
+            <p class="hero-description">
+              Analizamos tus intereses reales, habilidades y expectativas laborales mediante orientación asistida por IA y comparación directa de hasta 5 carreras.
+            </p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-principal" data-nav-target="chat-ia">
+                Iniciar diagnóstico con Chat IA
+              </button>
+              <button type="button" class="btn btn-secundario" data-nav-target="carreras">
+                Ver carreras recomendadas
+              </button>
+            </div>
+            <div class="hero-metrics" aria-label="Indicadores clave de VOCAvia">
+              <div class="metric-item">
+                <strong>Hasta 5</strong>
+                <span>Carreras comparables</span>
+              </div>
+              <div class="metric-item">
+                <strong>100%</strong>
+                <span>Perfil personalizable</span>
+              </div>
+              <div class="metric-item">
+                <strong>3 Perfiles</strong>
+                <span>Guía adaptada a ti</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <!-- CAMBIAR IMAGEN PRINCIPAL AQUÍ -->
+            <img src="assets/hero-vocavia.svg" alt="Ilustración de estudiante explorando rutas profesionales y afinidad vocacional en VOCAvia" class="hero-img">
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================
+           4.4. SECCIÓN DE SEGMENTOS DE USUARIO
+      ================================================= -->
+      <div class="container section-block">
+        <div class="section-header">
+          <h2>¿En qué etapa te encuentras hoy?</h2>
+          <p>Selecciona tu perfil para adaptar nuestras recomendaciones y prioridades de análisis.</p>
+        </div>
+
+        <div class="segment-selector" role="group" aria-label="Seleccionar segmento de usuario">
+          <button type="button" class="segment-btn active" data-segment="egresado" aria-pressed="true">
+            <span class="segment-emoji" aria-hidden="true">🎒</span>
+            <span>Recién egresado del colegio</span>
+          </button>
+          <button type="button" class="segment-btn" data-segment="cambio" aria-pressed="false">
+            <span class="segment-emoji" aria-hidden="true">🔄</span>
+            <span>Dejé una carrera y busco rumbo</span>
+          </button>
+          <button type="button" class="segment-btn" data-segment="padres" aria-pressed="false">
+            <span class="segment-emoji" aria-hidden="true">👨‍👩‍👧</span>
+            <span>Padre o madre de familia</span>
+          </button>
+        </div>
+
+        <!-- Panel dinámico según el segmento elegido -->
+        <article id="segment-detail-card" class="card segment-panel" aria-live="polite">
+          <!-- Rellenado dinámicamente por script.js -->
+        </article>
+      </div>
+
+      <!-- Vista previa rápida de Top Carreras según el perfil -->
+      <div class="container section-block">
+        <div class="section-header-row">
+          <div>
+            <h2>Top carreras según tu perfil actual</h2>
+            <p>Ordenadas por porcentaje de compatibilidad con tus intereses guardados.</p>
+          </div>
+          <button type="button" class="btn btn-secundario" data-nav-target="carreras">
+            Ver catálogo completo
+          </button>
+        </div>
+        <div id="inicio-top-carreras" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         FUNCIONALIDAD 1: CHAT ORIENTADOR IA
+    ================================================= -->
+    <section id="seccion-chat-ia" class="page-section" aria-labelledby="titulo-chat-ia" hidden>
+      <div class="container section-block">
+        <div class="section-header">
+          <span class="badge-demo">Demostración Interactiva Local</span>
+          <h2 id="titulo-chat-ia">Chat Orientador IA VOCAvia</h2>
+          <p>Conversa sobre lo que te gusta, lo que te aburre y cómo imaginas tu trabajo ideal. El asistente actualizará tu afinidad vocacional en tiempo real.</p>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Columna principal: Ventana de chat -->
+          <div class="card chat-container">
+            <div class="chat-header">
+              <div class="chat-bot-info">
+                <span class="bot-avatar" aria-hidden="true">AI</span>
+                <div>
+                  <strong>Asistente Vocacional VOCAvia</strong>
+                  <span class="bot-status">En línea · Análisis de perfil activo</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secundario btn-sm" id="btn-reiniciar-chat">
+                Reiniciar charla
+              </button>
+            </div>
+
+            <div id="chat-mensajes" class="chat-messages" role="log" aria-live="polite" aria-label="Historial de conversación con IA">
+              <!-- Mensajes generados dinámicamente -->
+            </div>
+
+            <!-- Respuestas rápidas sugeridas (Heurística Nielsen #6: Reconocer antes que recordar) -->
+            <div class="chat-quick-prompts" aria-label="Sugerencias rápidas de respuesta">
+              <button type="button" class="chip-btn" data-prompt="Me gusta resolver problemas lógicos, programar y trabajar con tecnología">
+                💻 Me gusta la lógica y tecnología
+              </button>
+              <button type="button" class="chip-btn" data-prompt="Prefiero ayudar a las personas, escuchar y entender el comportamiento humano">
+                🧠 Me interesa ayudar a personas
+              </button>
+              <button type="button" class="chip-btn" data-prompt="Soy creativo, visual y me gusta diseñar experiencias o productos">
+                🎨 Soy creativo y visual
+              </button>
+              <button type="button" class="chip-btn" data-prompt="Me atraen los negocios, liderar proyectos y analizar mercados">
+                📊 Me atraen los negocios y liderazgo
+              </button>
+            </div>
+
+            <form id="form-chat-ia" class="chat-input-form" novalidate>
+              <label for="input-chat-usuario" class="sr-only">Escribe tus intereses, dudas o materias favoritas</label>
+              <input
+                type="text"
+                id="input-chat-usuario"
+                class="form-input"
+                placeholder="Ej: Me gustan las matemáticas pero no quiero estar todo el día frente a una pantalla..."
+                required
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn-principal">Enviar</button>
+            </form>
+            <p id="error-chat" class="form-error-msg" role="alert" hidden></p>
+          </div>
+
+          <!-- Columna lateral: Diagnóstico en vivo -->
+          <aside class="card sidebar-card" aria-labelledby="titulo-diagnostico-vivo">
+            <h3 id="titulo-diagnostico-vivo">Diagnóstico en vivo</h3>
+            <p class="text-muted">Detectamos señales vocacionales conforme conversas:</p>
+
+            <div id="chat-afinidad-list" class="afinidad-list">
+              <!-- Barras de afinidad actualizadas en tiempo real -->
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <h4>Siguiente paso recomendado</h4>
+            <p id="chat-recomendacion-texto" class="text-small">
+              Responde al menos 2 preguntas del chat para afinar tu Top 3 de carreras ideales.
+            </p>
+            <button type="button" class="btn btn-principal btn-block" data-nav-target="carreras">
+              Ver carreras recomendadas
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         FUNCIONALIDAD 3: EXPLORADOR Y PERFIL DE CARRERAS
+    ================================================= -->
+    <section id="seccion-carreras" class="page-section" aria-labelledby="titulo-carreras" hidden>
+      <div class="container section-block">
+        <div class="section-header-row">
+          <div>
+            <h2 id="titulo-carreras">Explorar y Evaluar Carreras</h2>
+            <p>Revisa a qué te dedicarás realmente, su empleabilidad y selecciónalas para comparar (máximo 5).</p>
+          </div>
+          <div class="filter-bar">
+            <label for="filtro-area" class="sr-only">Filtrar por área vocacional</label>
+            <select id="filtro-area" class="form-select">
+              <option value="todas">Todas las áreas</option>
+              <option value="Tecnología">Tecnología e Ingeniería</option>
+              <option value="Salud">Salud y Bienestar</option>
+              <option value="Creatividad">Diseño y Creatividad</option>
+              <option value="Negocios">Negocios y Gestión</option>
+              <option value="Social">Ciencias Sociales y Humanas</option>
+            </select>
+
+            <label for="orden-carreras" class="sr-only">Ordenar carreras</label>
+            <select id="orden-carreras" class="form-select">
+              <option value="compatibilidad">Ordenar: Mayor compatibilidad</option>
+              <option value="empleabilidad">Ordenar: Mayor empleabilidad</option>
+              <option value="duracion">Ordenar: Menor duración</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="grid-carreras-completo" class="cards-grid">
+          <!-- Tarjetas de carreras renderizadas por script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         FUNCIONALIDAD 2: COMPARADOR DE CARRERAS (MÁX. 5)
+    ================================================= -->
+    <section id="seccion-comparador" class="page-section" aria-labelledby="titulo-comparador" hidden>
+      <div class="container section-block">
+        <div class="section-header-row">
+          <div>
+            <h2 id="titulo-comparador">Comparador de Carreras (Máximo 5)</h2>
+            <p>Contrasta tus opciones lado a lado para tomar una decisión objetiva y reducir el riesgo de abandono.</p>
+          </div>
+          <div class="comparador-controls">
+            <span id="badge-cupo-comparador" class="status-pill">0 de 5 seleccionadas</span>
+            <button type="button" class="btn btn-secundario btn-sm" id="btn-limpiar-comparador">
+              Vaciar comparador
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector rápido para agregar carrera directamente desde el comparador -->
+        <div class="card add-compare-bar">
+          <label for="select-agregar-comparador" class="form-label-inline">Agregar carrera al análisis:</label>
+          <select id="select-agregar-comparador" class="form-select">
+            <option value="">Selecciona una carrera...</option>
+          </select>
+          <button type="button" class="btn btn-principal btn-sm" id="btn-agregar-desde-select">
+            Agregar a la tabla
+          </button>
+        </div>
+
+        <div id="contenedor-tabla-comparador" class="comparador-wrapper">
+          <!-- Tabla comparativa o estado vacío -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         FUNCIONALIDAD 4: PERSONALIZAR PERFIL E INTERESES
+    ================================================= -->
+    <section id="seccion-perfil" class="page-section" aria-labelledby="titulo-perfil" hidden>
+      <div class="container section-block">
+        <div class="section-header">
+          <h2 id="titulo-perfil">Personaliza tu Perfil Vocacional</h2>
+          <p>Ajusta tus intereses, estilo de trabajo y prioridades. Todas las recomendaciones de VOCAvia se recalcularán al instante.</p>
+        </div>
+
+        <div class="two-col-layout">
+          <form id="form-perfil-usuario" class="card form-card" novalidate>
+            <div class="form-group">
+              <label for="perfil-nombre" class="form-label">Tu nombre o apodo</label>
+              <input type="text" id="perfil-nombre" class="form-input" value="Explorador" required maxlength="30">
+            </div>
+
+            <div class="form-group">
+              <label for="perfil-situacion" class="form-label">Situación académica actual</label>
+              <select id="perfil-situacion" class="form-select">
+                <option value="egresado">Recién egresado del colegio</option>
+                <option value="cambio">Dejé una carrera y busco otra opción</option>
+                <option value="padres">Padre/Madre evaluando opciones con mi hijo/a</option>
+              </select>
+            </div>
+
+            <fieldset class="form-fieldset">
+              <legend class="form-label">Selecciona tus áreas de interés principales (mínimo 1):</legend>
+              <div class="checkbox-grid" id="grupo-intereses-checkbox">
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="intereses" value="Tecnología" checked>
+                  <span>💻 Tecnología y Software</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="intereses" value="Creatividad" checked>
+                  <span>🎨 Diseño y Creatividad</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="intereses" value="Datos" checked>
+                  <span>📈 Análisis de Datos y Lógica</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="intereses" value="Salud">
+                  <span>🩺 Salud y Bienestar</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="intereses" value="Negocios">
+                  <span>💼 Negocios y Emprendimiento</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="intereses" value="Social">
+                  <span>🤝 Psicología e Impacto Social</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="perfil-modalidad" class="form-label">Entorno laboral preferido</label>
+              <select id="perfil-modalidad" class="form-select">
+                <option value="hibrido">Híbrido / Proyectos digitales</option>
+                <option value="personas">Trato directo y constante con personas</option>
+                <option value="investigacion">Investigación, laboratorio o análisis profundo</option>
+                <option value="gestion">Liderazgo de equipos y toma de decisiones</option>
+              </select>
+            </div>
+
+            <p id="error-perfil" class="form-error-msg" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-principal">Guardar y recalcular carreras</button>
+              <button type="button" class="btn btn-secundario" id="btn-restablecer-perfil">Restablecer valores</button>
+            </div>
+            <p class="form-note">Nota: Tus preferencias se guardan localmente en tu navegador (localStorage) para esta sesión.</p>
+          </form>
+
+          <aside class="card sidebar-card" aria-labelledby="titulo-resumen-perfil">
+            <h3 id="titulo-resumen-perfil">Resumen de tu Perfil Activo</h3>
+            <div id="resumen-perfil-contenedor">
+              <!-- Actualizado dinámicamente -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================
+       MODAL DE DETALLE DE CARRERA (FUNCIONALIDAD 3)
+  ================================================= -->
+  <div id="modal-carrera" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-carrera-titulo" hidden>
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-carrera-area" class="badge-area">Área</span>
+          <h2 id="modal-carrera-titulo">Nombre de la Carrera</h2>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-cerrar-modal" aria-label="Cerrar detalle de carrera">✕</button>
+      </div>
+      <div id="modal-carrera-body" class="modal-body">
+        <!-- Detalles completos de la carrera -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secundario" id="btn-modal-cerrar-sec">Cerrar</button>
+        <button type="button" class="btn btn-principal" id="btn-modal-comparar">Agregar al comparador</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================
+       4.6. PIE DE PÁGINA
+  ================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo footer-brand">
+          <span class="brand-badge" aria-hidden="true">V</span>
+          <span class="brand-name">VOCAvia</span>
+        </div>
+        <p class="footer-desc">
+          Plataforma diseñada bajo principios de Human-Computer Interaction (HCI) para prevenir la deserción académica mediante orientación clara y comparación objetiva.
+        </p>
+      </div>
+      <div>
+        <h3>Secciones</h3>
+        <ul class="footer-links">
+          <li><button type="button" class="link-btn" data-nav-target="inicio">Inicio y Segmentos</button></li>
+          <li><button type="button" class="link-btn" data-nav-target="chat-ia">Chat Orientador IA</button></li>
+          <li><button type="button" class="link-btn" data-nav-target="carreras">Catálogo de Carreras</button></li>
+          <li><button type="button" class="link-btn" data-nav-target="comparador">Comparador (Máx. 5)</button></li>
+          <li><button type="button" class="link-btn" data-nav-target="perfil">Personalizar Perfil</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Compromiso Académico</h3>
+        <p class="footer-desc">
+          Información transparente sobre campo laboral, habilidades requeridas y realidad profesional para jóvenes y familias.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
